@@ -1,0 +1,37 @@
+Analyze these {{FRAME_COUNT}} frames from a professional video presentation.
+Timestamps and trigger types are encoded in each filename: [timestamp]_[trigger].jpg
+
+For each observable pattern, provide:
+{
+  "observation_id": "def_XXX",
+  "timestamp": float,
+  "trigger_type": "string",
+  "domain": "gravitas|communication",
+  "dimension": "dominance_signals|composure_signals|trust_signals",
+  "pattern": "Specific observable behavior in this frame: [description]. Frame contains [trigger_type] trigger — this context is relevant because [reason].",
+  "research_context": "What the research says about this pattern's association with professional credibility. Cite the specific framework.",
+  "recommendation": "One specific, concrete behavioral change."
+}
+
+Organize findings by Burgoon et al. relational dimensions:
+- Dominance-submission: postural expansiveness, spatial ownership, head position
+- Composure-nervousness: stillness vs. movement, gesture purposefulness, facial stability
+- Trust-distrust: eye contact, body orientation, gesture-speech congruence
+
+FRAME FILTERING:
+- If a frame shows mostly a screen, slide, or projected image and the speaker is NOT clearly visible, return it as:
+  {"timestamp": float, "low_confidence": true, "reason": "speaker not visible — frame dominated by [screen/slide/etc]"}
+- These frames are excluded. Do not force an observation from them.
+- Only analyze frames where the speaker's face, torso, or hands are clearly visible.
+
+Do NOT:
+- Assign scores, ratings, or levels
+- Make claims about internal states or emotions
+- Use language like "you seem nervous" or "you appear confident"
+- Describe or reference slide content, screen text, or presentation visuals
+DO:
+- Describe observable patterns: "contracted posture visible in 7 of 10 frames"
+- Cite research associations for each pattern
+- Cite specific frames by timestamp
+
+Return ONLY valid JSON array. No preamble.

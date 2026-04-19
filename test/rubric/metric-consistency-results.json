@@ -1,0 +1,162 @@
+{
+  "test_date": "2026-03-30T00:54:23.807Z",
+  "runs": 3,
+  "transcript": "sample-transcript.json",
+  "metrics": {
+    "filler_rate_per_min": {
+      "values": [
+        2.7,
+        2.7,
+        2.7
+      ],
+      "range": 0,
+      "tolerance": 0.05,
+      "passed": true
+    },
+    "hedge_rate_per_min": {
+      "values": [
+        2.91,
+        2.91,
+        2.91
+      ],
+      "range": 0,
+      "tolerance": 0.05,
+      "passed": true
+    },
+    "baseline_wpm": {
+      "values": [
+        98.1,
+        98.1,
+        98.1
+      ],
+      "range": 0,
+      "tolerance": 2,
+      "passed": true
+    },
+    "peak_wpm": {
+      "values": [
+        209.3,
+        209.3,
+        209.3
+      ],
+      "range": 0,
+      "tolerance": 2,
+      "passed": true
+    },
+    "pace_variance": {
+      "values": [
+        52.97,
+        52.97,
+        52.97
+      ],
+      "range": 0,
+      "tolerance": 0.5,
+      "passed": true
+    },
+    "passive_voice_ratio": {
+      "values": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "range": 0,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    "conviction_language_ratio": {
+      "values": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "range": 0,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    "uptalk_ratio": {
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "range": 0,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    "strategic_pause_count": {
+      "values": [
+        2,
+        2,
+        2
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "unstrategic_pause_count": {
+      "values": [
+        4,
+        4,
+        4
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "filler_cuts_count": {
+      "values": [
+        13,
+        13,
+        13
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "positive_signals_count": {
+      "values": [
+        3,
+        3,
+        3
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "deficit_windows_count": {
+      "values": [
+        3,
+        3,
+        3
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "positive_windows_count": {
+      "values": [
+        3,
+        3,
+        3
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    "locked_windows_count": {
+      "values": [
+        2,
+        2,
+        2
+      ],
+      "range": 0,
+      "tolerance": 0,
+      "passed": true
+    }
+  },
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "all_passed": true
+  }
+}

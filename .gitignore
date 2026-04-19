@@ -1,0 +1,29 @@
+# Environment
+.env
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated output
+reports/
+data/exemplars/
+/tmp/ep-*
+
+# Bundled binaries (users install their own)
+yt-dlp_macos
+yt-dlp
+*.zip
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Personal working notes (not part of the published tool)
+PROJECT.md
+
+# Claude Code local settings (personal paths / auto-approved permissions)
+.claude/settings.local.json

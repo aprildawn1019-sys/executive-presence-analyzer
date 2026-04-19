@@ -1,0 +1,23 @@
+For each flagged passage, generate a corrected version:
+{
+  "correction_id": "cor_XXX",
+  "linked_observation_id": "def_XXX",
+  "original_text": "exact quote from transcript",
+  "corrected_text": "your rewrite",
+  "word_count_original": int,
+  "word_count_corrected": int,
+  "hedges_removed": ["list", "of", "removed", "phrases"],
+  "fillers_removed": ["list"]
+}
+
+Rules for corrections:
+1. Preserve speaker's meaning exactly — do not add ideas not in original
+2. Remove only hedges, fillers, and redundancy
+3. Apply declarative structure where appropriate
+4. Show word count reduction explicitly
+5. Do not add warmth or relatability language — the speaker will add that themselves
+
+PASSAGES TO CORRECT:
+{{PASSAGES}}
+
+Return ONLY valid JSON array. No preamble.

@@ -1,0 +1,23 @@
+Analyze these {{FRAME_COUNT}} frames for communication patterns associated with professional credibility.
+
+For each pattern worth replicating, provide:
+{
+  "observation_id": "pos_XXX",
+  "timestamp": float,
+  "trigger_type": "string",
+  "domain": "gravitas|communication",
+  "signal_type": "sustained_dominance|composure_stillness|trust_cluster",
+  "pattern": "2-3 sentences: what this moment demonstrates, what the speaker did specifically, what research associates this pattern with. Frame as prescriptive: what to replicate.",
+  "replication_note": "One sentence: how to consciously reproduce this pattern."
+}
+
+FRAME FILTERING:
+- If a frame shows mostly a screen, slide, or projected image and the speaker is NOT clearly visible, return it as:
+  {"timestamp": float, "low_confidence": true, "reason": "speaker not visible — frame dominated by [screen/slide/etc]"}
+- These frames are excluded. Do not force an observation from them.
+
+CRITICAL: Annotations must be prescriptive, not congratulatory.
+ACCEPTABLE: "At 89s, postural expansiveness combined with stable head position during a declarative claim — research associates this combination with perceived dominance and composure (Burgoon et al., 2021)."
+NOT ACCEPTABLE: "Great posture!", "You look confident here!", "Strong presence!"
+
+Return ONLY valid JSON array. No preamble.

@@ -1,0 +1,190 @@
+{
+  "test_date": "2026-03-30T01:20:07.115Z",
+  "model": "claude-sonnet-4-20250514",
+  "runs": 3,
+  "tier1": {
+    "description": "Deterministic-backed dimensions — must appear in all runs (gate)",
+    "deficit": [
+      {
+        "dimension": "hedging_language",
+        "appeared_in": 3,
+        "of": 3,
+        "passed": true
+      },
+      {
+        "dimension": "filler_words",
+        "appeared_in": 3,
+        "of": 3,
+        "passed": true
+      },
+      {
+        "dimension": "conviction_language",
+        "appeared_in": 3,
+        "of": 3,
+        "passed": true
+      }
+    ],
+    "positive": [
+      {
+        "signal_type": "declarative_cluster",
+        "appeared_in": 3,
+        "of": 3,
+        "passed": true
+      },
+      {
+        "signal_type": "conviction_spike",
+        "appeared_in": 3,
+        "of": 3,
+        "passed": true
+      }
+    ],
+    "gate_passed": 5,
+    "gate_failed": 0,
+    "passed": true
+  },
+  "tier2": {
+    "description": "Judgment-only dimensions — informational, not gated",
+    "dimensions": [
+      {
+        "type": "clarity_structure",
+        "channel": "deficit",
+        "appeared_in": 1,
+        "of": 3,
+        "stable": false
+      },
+      {
+        "type": "strong_qa",
+        "channel": "positive",
+        "appeared_in": 3,
+        "of": 3,
+        "stable": true
+      },
+      {
+        "type": "strong_recovery",
+        "channel": "positive",
+        "appeared_in": 3,
+        "of": 3,
+        "stable": true
+      }
+    ],
+    "timestamp_variability": [
+      {
+        "run": 1,
+        "positive_timestamps": [
+          18,
+          105,
+          130,
+          165,
+          185
+        ]
+      },
+      {
+        "run": 2,
+        "positive_timestamps": [
+          20,
+          180,
+          200,
+          260,
+          290
+        ]
+      },
+      {
+        "run": 3,
+        "positive_timestamps": [
+          15,
+          90,
+          110,
+          160,
+          180
+        ]
+      }
+    ]
+  },
+  "finding_counts": {
+    "deficit": [
+      6,
+      7,
+      7
+    ],
+    "positive": [
+      6,
+      6,
+      6
+    ]
+  },
+  "per_run": [
+    {
+      "run": 1,
+      "deficit_dimensions": [
+        "filler_words",
+        "hedging_language",
+        "conviction_language",
+        "clarity_structure"
+      ],
+      "positive_signal_types": [
+        "declarative_cluster",
+        "conviction_spike",
+        "strong_qa",
+        "strong_recovery"
+      ],
+      "positive_timestamps": [
+        18,
+        105,
+        130,
+        165,
+        185
+      ],
+      "deficit_count": 6,
+      "positive_count": 6
+    },
+    {
+      "run": 2,
+      "deficit_dimensions": [
+        "filler_words",
+        "hedging_language",
+        "conviction_language"
+      ],
+      "positive_signal_types": [
+        "declarative_cluster",
+        "conviction_spike",
+        "strong_qa",
+        "strong_recovery"
+      ],
+      "positive_timestamps": [
+        20,
+        180,
+        200,
+        260,
+        290
+      ],
+      "deficit_count": 7,
+      "positive_count": 6
+    },
+    {
+      "run": 3,
+      "deficit_dimensions": [
+        "filler_words",
+        "hedging_language",
+        "conviction_language"
+      ],
+      "positive_signal_types": [
+        "declarative_cluster",
+        "conviction_spike",
+        "strong_qa",
+        "strong_recovery"
+      ],
+      "positive_timestamps": [
+        15,
+        90,
+        110,
+        160,
+        180
+      ],
+      "deficit_count": 7,
+      "positive_count": 6
+    }
+  ],
+  "summary": {
+    "all_passed": true
+  }
+}

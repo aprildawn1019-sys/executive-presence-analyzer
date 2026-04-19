@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Pattern Analysis — {{SESSION_ID}}</title>
+<style>
+  :root {
+    --accent: #2563eb; --accent-bg: #eff6ff;
+    --positive: #0d9488; --positive-bg: #f0fdfa;
+    --neutral: #6b7280; --border: #e5e7eb; --bg: #ffffff;
+    --text: #111827; --text-secondary: #4b5563; --s11-bg: #fef3c7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--text); background:#f9fafb; line-height:1.6; max-width:1100px; margin:0 auto; padding:2rem 1rem; }
+  h1 { font-size:1.75rem; font-weight:700; margin-bottom:0.5rem; }
+  h2 { font-size:1.3rem; font-weight:600; margin:1.5rem 0 0.75rem; }
+  h3 { font-size:1.05rem; font-weight:600; margin:1.5rem 0 0.15rem; }
+
+  .header { background:var(--bg); border-radius:12px; padding:2rem; margin-bottom:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .meta { display:flex; flex-wrap:wrap; gap:.75rem; color:var(--text-secondary); font-size:.85rem; margin:1rem 0; }
+  .meta span { background:#f3f4f6; padding:.2rem .6rem; border-radius:6px; }
+  .summary-text { font-size:1.05rem; line-height:1.7; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+
+  .tab-bar { display:flex; background:var(--bg); border-radius:12px 12px 0 0; box-shadow:0 1px 3px rgba(0,0,0,.1); overflow:hidden; }
+  .tab-btn { flex:1; padding:1rem; text-align:center; cursor:pointer; border:none; background:var(--bg); font-family:inherit; font-size:.9rem; font-weight:500; color:var(--text-secondary); border-bottom:3px solid transparent; transition:.15s; }
+  .tab-btn:hover { background:#f9fafb; }
+  .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  .tab-btn.tp.active { color:var(--positive); border-bottom-color:var(--positive); }
+  .tab-panel { display:none; background:var(--bg); border-radius:0 0 12px 12px; padding:1.75rem; box-shadow:0 1px 3px rgba(0,0,0,.1); margin-bottom:1.5rem; }
+  .tab-panel.active { display:block; }
+
+  .metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:.7rem; margin:.6rem 0; }
+  .mc { padding:.7rem .9rem; border:1px solid var(--border); border-radius:8px; }
+  .mc-label { font-size:.68rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.04em; }
+  .mc-value { font-size:1.25rem; font-weight:700; }
+  .mc-dir { font-size:.68rem; color:var(--text-secondary); margin-left:.3rem; }
+  .mc-sub { font-size:.7rem; color:var(--text-secondary); margin-top:.1rem; }
+  .mc-delta { font-size:.7rem; font-weight:600; margin-top:.1rem; }
+  .cat-practice { font-size:.78rem; color:var(--text-secondary); font-style:italic; margin-bottom:.5rem; }
+  .fn { font-size:.7rem; color:var(--text-secondary); margin-top:1.25rem; padding-top:.6rem; border-top:1px solid var(--border); }
+  .bn { background:#f9fafb; border:1px solid var(--border); border-radius:8px; padding:.8rem 1rem; margin:1.25rem 0 0; font-size:.8rem; line-height:1.6; color:var(--text-secondary); }
+  .bn strong { color:var(--text); font-weight:600; }
+  sup { font-size:.6rem; color:var(--text-secondary); }
+  .bp { font-size:.56rem; font-weight:600; color:#d97706; background:#fffbeb; padding:.06rem .25rem; border-radius:3px; margin-left:.25rem; vertical-align:middle; }
+  .br { font-size:.56rem; font-weight:600; color:#059669; background:#ecfdf5; padding:.06rem .25rem; border-radius:3px; margin-left:.25rem; vertical-align:middle; }
+
+  .fc { border:1px solid var(--border); border-radius:8px; padding:1.1rem; margin-bottom:1.2rem; }
+  .fc.pri { border-left:4px solid var(--accent); }
+  .fc.pos { border-left:4px solid var(--positive); }
+  .fh { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.5rem; align-items:center; }
+  .fh .ts { background:#f3f4f6; padding:.1rem .4rem; border-radius:4px; font-size:.78rem; font-family:monospace; }
+  .fh .dim { background:var(--accent-bg); color:var(--accent); padding:.1rem .4rem; border-radius:4px; font-size:.7rem; font-weight:600; }
+  .fh .dim-p { background:var(--positive-bg); color:var(--positive); padding:.1rem .4rem; border-radius:4px; font-size:.7rem; font-weight:600; }
+  .fh .tier { font-size:.6rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary); margin-left:.25rem; }
+  .fh .rk { background:var(--accent); color:#fff; padding:.1rem .4rem; border-radius:4px; font-size:.66rem; font-weight:700; }
+  .ft { font-size:.88rem; margin-bottom:.35rem; }
+  .fr { font-size:.82rem; color:var(--text-secondary); font-style:italic; margin-bottom:.35rem; }
+  .frec { background:#f0f9ff; padding:.6rem; border-radius:6px; font-size:.85rem; margin-top:.35rem; }
+  .frep { background:#ecfdf5; padding:.6rem; border-radius:6px; font-size:.85rem; margin-top:.35rem; }
+  .dbn { margin-top:.6rem; }
+  .dbn summary { cursor:pointer; font-size:.76rem; color:var(--text-secondary); font-style:italic; }
+  .dbn p { font-size:.76rem; color:var(--text-secondary); margin-top:.35rem; line-height:1.5; }
+
+  .cor { border:1px solid var(--border); border-radius:8px; padding:.9rem; margin-bottom:1rem; }
+  .cor-o blockquote { background:#fef2f2; padding:.55rem; border-radius:6px; border-left:3px solid #ef4444; margin:.35rem 0; font-size:.86rem; }
+  .cor-f blockquote { background:#f0fdf4; padding:.55rem; border-radius:6px; border-left:3px solid #22c55e; margin:.35rem 0; font-size:.86rem; }
+  .cor-m { font-size:.76rem; color:var(--text-secondary); margin-top:.3rem; }
+  .cor-l { font-size:.66rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary); }
+
+  audio,video { width:100%; max-width:500px; margin:.35rem 0; border-radius:6px; }
+  .fc img { max-width:340px; width:100%; border-radius:6px; margin:.35rem 0; }
+  .mna { background:#f3f4f6; padding:.55rem; border-radius:6px; font-size:.76rem; color:var(--text-secondary); font-style:italic; }
+  .lnote { font-size:.76rem; color:var(--text-secondary); font-style:italic; margin-top:.35rem; }
+  .hn { background:#fff7ed; padding:.6rem; border-radius:6px; font-size:.85rem; color:#92400e; margin-bottom:1rem; }
+  .tp-banner { background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:.85rem 1.1rem; margin-bottom:1.25rem; font-size:.88rem; color:#991b1b; line-height:1.5; }
+
+  .s11 { background:var(--s11-bg); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; }
+  .s11 details { margin:.6rem 0; } .s11 summary { cursor:pointer; font-weight:600; font-size:.92rem; }
+  .s11 p { font-size:.88rem; margin:.4rem 0; }
+  .cite { font-size:.76rem; color:var(--text-secondary); font-style:italic; }
+
+  .attr { background:var(--bg); border-radius:12px; padding:1.5rem; margin-top:2rem; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .attr ul { list-style:none; padding:0; } .attr li { font-size:.76rem; color:var(--text-secondary); padding:.2rem 0; border-bottom:1px solid #f3f4f6; }
+  .attr .disc { font-size:.76rem; font-style:italic; color:var(--text-secondary); margin-top:.7rem; padding-top:.6rem; border-top:1px solid var(--border); }
+
+  .section { background:var(--bg); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .sel-map svg { width:100%; height:80px; }
+
+  @media(max-width:768px) { body{padding:1rem .5rem;} .metric-grid{grid-template-columns:1fr 1fr;} .meta{flex-direction:column;} .tab-btn{font-size:.78rem;padding:.7rem .3rem;} }
+</style>
+</head>
+<body>
+
+{{THIRD_PARTY_BANNER}}
+<div class="header">
+  <h1>Communication Pattern Analysis</h1>
+  <div class="meta">{{HEADER_META}}</div>
+  <p class="summary-text">{{PATTERN_SUMMARY}}</p>
+  {{BASELINE_DELTA}}
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(this,'t-numbers')">Your Numbers</button>
+  <button class="tab-btn" onclick="switchTab(this,'t-change')">What to Change</button>
+  <button class="tab-btn tp" onclick="switchTab(this,'t-keep')">What to Keep</button>
+</div>
+
+<div id="t-numbers" class="tab-panel active">{{TAB_NUMBERS}}</div>
+<div id="t-change" class="tab-panel">{{TAB_CHANGE}}</div>
+<div id="t-keep" class="tab-panel">{{TAB_KEEP}}</div>
+
+{{SELECTION_MAP}}
+
+<div class="s11" id="signal-reception">
+  <h2>Signal Strength vs. Audience Reception</h2>
+  <p>This tool identifies communication patterns documented in research as associated with professional credibility (Hewlett, 2023; Burgoon et al., 2021). It does not — and cannot — predict how those patterns will be received by any specific audience.</p>
+  <details open><summary>The Double Bind</summary>
+    <p>Assertiveness, declarative language, and vocal authority — the same patterns this tool recommends developing — may be received differently depending on audience assumptions about the speaker.</p>
+    <p class="cite">Sources: Hewlett (2023); Trzebiatowski, McCluney & Hernandez (2022); Eagly & Karau (2002)</p>
+  </details>
+  <details open><summary>Framework Bias</summary>
+    <p>The frameworks this tool uses were developed primarily from research on corporate leadership environments that are not demographically representative.</p>
+    <p class="cite">Source: Flink, Smith & Coley (2024, Truist Leadership Institute)</p>
+  </details>
+  <details open><summary>What This Means</summary>
+    <p>Developing strong communication patterns gives you maximum control over what you project. What you cannot control is how a specific audience receives those patterns.</p>
+  </details>
+  {{CONTEXT_NOTE}}
+</div>
+
+<footer class="attr">
+  <h3>Research Frameworks</h3>
+  <ul>
+    <li>Hewlett, S.A. (2023). Executive Presence 2.0. HarperCollins.</li>
+    <li>Burgoon, J.K. et al. (2021). Frontiers in Psychology, 12, 624177.</li>
+    <li>National Center for Voice and Speech (NCVS). (2022).</li>
+    <li>Patterson, M.L. et al. (2023). Perspectives in Psychological Science.</li>
+    <li>Flink, C., Smith, C., & Coley, S. (2024). Truist Leadership Institute.</li>
+    <li>Trzebiatowski, T., McCluney, C., & Hernandez, M. (2022). Organization Science.</li>
+  </ul>
+  <p class="disc">This tool identifies communication patterns against documented research frameworks. It does not evaluate competence, character, or identity.</p>
+</footer>
+
+<script>
+function switchTab(b,id){document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+</script>
+</body>
+</html>

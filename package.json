@@ -1,0 +1,24 @@
+{
+  "name": "executive-presence-analyzer",
+  "version": "1.0.0",
+  "description": "Communication pattern analysis for recorded video",
+  "type": "module",
+  "main": "analyze.js",
+  "scripts": {
+    "start": "node analyze.js",
+    "test": "node test/run-test.js",
+    "test:rubric": "node test/rubric/run-rubric-tests.js",
+    "test:rubric:metrics": "node test/rubric/metric-consistency-test.js",
+    "test:rubric:patterns": "node test/rubric/pattern-consistency-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "nodejs-whisper": "^0.2.9",
+    "uuid": "^11.1.0"
+  }
+}

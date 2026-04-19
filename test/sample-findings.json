@@ -1,0 +1,221 @@
+{
+  "session_id": "test-session-001",
+  "pattern_summary": "Your opening was clean — five declarative claims in 19 seconds, zero fillers, a specific commitment to March 15. That pattern dropped off sharply in the pricing discussion (0:42–1:07), where hedging phrases appeared in every sentence and your filler rate hit 4.2/min. Your closing recovered to match your opening strength. The main work is in the middle section: replacing hedges like 'I think maybe sort of' with direct claims.",
+  "deficit_findings": [
+    {
+      "observation_id": "def_001",
+      "timestamp_start": 42.1,
+      "timestamp_end": 52.1,
+      "domain": "gravitas",
+      "dimension": "hedging_language",
+      "pattern": "Transcript at 0:42–0:52: 'I think what we need to do is maybe sort of like rethink the whole uh pricing strategy.' Six hedging/filler tokens in one sentence: 'I think,' 'maybe,' 'sort of,' 'like,' 'uh.' This passage contains more uncertainty markers than substantive content.",
+      "research_context": "Research associates clustered hedging with reduced perceived conviction. Hewlett (2023) documents that hedging frequency is the single strongest verbal predictor of perceived leadership readiness in professional settings.",
+      "recommendation": "At 0:42, replace 'I think what we need to do is maybe sort of like rethink' with 'We need to rethink.' The claim is the same — the hedges add no information. Pause before the sentence instead of filling with qualifiers.",
+      "double_bind_note": null,
+      "media_type": "audio",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_002",
+      "timestamp_start": 48.0,
+      "timestamp_end": 55.8,
+      "domain": "gravitas",
+      "dimension": "filler_words",
+      "pattern": "Transcript at 0:48–0:56: 'I feel like it might be um a little bit aggressive to raise prices right now.' Three filler/hedge patterns stacked: 'I feel like,' 'um,' 'a little bit.' Filler rate in this 30-second window: 4.2/min (research target: <1/min).",
+      "research_context": "NCVS (2022) documents that filler rates above 2/min are noticeable to attentive listeners and associated with reduced perceived preparedness.",
+      "recommendation": "At 0:48, the core message is 'Raising prices now is aggressive.' Say that directly. The 'I feel like it might be a little bit' preamble takes 1.8 seconds to say nothing. Use that time for a strategic pause instead.",
+      "double_bind_note": null,
+      "media_type": "audio",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_003",
+      "timestamp_start": 56.2,
+      "timestamp_end": 57.2,
+      "domain": "communication",
+      "dimension": "vocal_authority",
+      "pattern": "At 0:56: 'If that makes sense?' — uptalk pattern. Declarative content delivered as a question, seeking validation from the audience. This pattern undermines the preceding analysis by framing it as uncertain.",
+      "research_context": "Hewlett (2023) identifies validation-seeking questions after substantive claims as a pattern associated with reduced perceived credibility (Hewlett, 2023). The question mark converts a statement into a request for approval.",
+      "recommendation": "At 0:56, drop 'if that makes sense' entirely. End the sentence on 'correct itself' with a falling tone and a 2-second pause. The pause signals deliberation; the question mark signals doubt.",
+      "double_bind_note": null,
+      "media_type": "audio",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_004",
+      "timestamp_start": 58.0,
+      "timestamp_end": 60.8,
+      "domain": "gravitas",
+      "dimension": "conviction_language",
+      "pattern": "Transcript at 0:58–1:01: 'It was decided that the team would just look into it.' Passive voice ('it was decided') removes ownership. 'Just look into it' minimizes the action. No named decision-maker, no specific investigation scope, no deadline.",
+      "research_context": "Research associates passive construction in decision contexts with reduced perceived accountability. Hewlett (2023) documents that ownership language ('I decided,' 'my recommendation') is among the strongest verbal signals of gravitas.",
+      "recommendation": "At 0:58, replace passive construction with ownership: 'I asked the team to investigate three pricing scenarios by next Thursday.' Name yourself as the decision-maker, specify the action, and set a deadline.",
+      "double_bind_note": null,
+      "media_type": "audio",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_005",
+      "timestamp_start": 204.1,
+      "timestamp_end": 212.5,
+      "domain": "gravitas",
+      "dimension": "conviction_language",
+      "pattern": "Transcript at 3:24–3:33: 'I think one could argue that the enterprise segment is like not really um worth the investment right now? Some might say we should just wait.' Two distancing patterns ('one could argue,' 'some might say') plus filler and uptalk. The speaker has a position but attributes it to unnamed others.",
+      "research_context": "Distancing language ('one could argue,' 'some might say') is associated with reduced perceived conviction. Hewlett (2023) documents that speakers who attribute their own views to hypothetical others are perceived as unwilling to take accountability for their analysis.",
+      "recommendation": "At 3:24, own the position: 'The enterprise segment isn't worth the investment right now. Here's why.' If you believe it, say it in first person. Distancing language signals you're not willing to stand behind your own analysis.",
+      "double_bind_note": null,
+      "media_type": "audio",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_006",
+      "timestamp_start": 42.0,
+      "timestamp_end": 52.0,
+      "domain": "communication",
+      "dimension": "dominance_signals",
+      "pattern": "Frame at 0:42 (hedge trigger): contracted posture visible — shoulders drawn inward, head tilted forward. This postural shift coincides with the transition from declarative content (opening segment) to hedging content (pricing discussion). Physical contraction mirrors verbal uncertainty.",
+      "research_context": "Burgoon et al. (2021) document that postural contraction during verbal hedging creates a congruent signal of reduced dominance. The combination is associated with reduced perceived credibility than either signal alone (Burgoon et al., 2021).",
+      "recommendation": "At 0:42, maintain the upright posture from your opening segment. When transitioning to difficult topics, anchor your posture before speaking — plant feet, square shoulders, then deliver the message.",
+      "double_bind_note": null,
+      "media_type": "video",
+      "polarity": "deficit"
+    },
+    {
+      "observation_id": "def_007",
+      "timestamp_start": 62.0,
+      "timestamp_end": 67.0,
+      "domain": "communication",
+      "dimension": "composure_signals",
+      "pattern": "Frames at 1:02–1:07: self-touch gesture (hand to face) during filler-heavy passage. Gesture occurs simultaneously with 'uh revisit this in like a couple weeks.' Self-soothing gesture pattern visible across 3 of 5 frames in this window.",
+      "research_context": "Burgoon et al. (2021) associate self-touch gestures during speech disfluency with reduced perceived composure. The pattern is more salient when it co-occurs with verbal uncertainty markers.",
+      "recommendation": "At 1:02, keep hands in a ready position (loosely clasped or resting on table/podium). Self-touch gestures during uncertain speech amplify the uncertainty signal. Practice parking your hands in a neutral position during transitions.",
+      "double_bind_note": null,
+      "media_type": "video",
+      "polarity": "deficit"
+    }
+  ],
+  "corrections": [
+    {
+      "correction_id": "cor_001",
+      "linked_observation_id": "def_001",
+      "original_text": "I think what we need to do is maybe sort of like rethink the whole uh pricing strategy.",
+      "corrected_text": "We need to rethink the pricing strategy.",
+      "word_count_original": 17,
+      "word_count_corrected": 7,
+      "hedges_removed": ["I think", "maybe", "sort of", "like"],
+      "fillers_removed": ["uh"]
+    },
+    {
+      "correction_id": "cor_002",
+      "linked_observation_id": "def_002",
+      "original_text": "I feel like it might be um a little bit aggressive to raise prices right now.",
+      "corrected_text": "Raising prices now is too aggressive.",
+      "word_count_original": 15,
+      "word_count_corrected": 6,
+      "hedges_removed": ["I feel like", "might be", "a little bit"],
+      "fillers_removed": ["um"]
+    },
+    {
+      "correction_id": "cor_003",
+      "linked_observation_id": "def_004",
+      "original_text": "It was decided that the team would just look into it.",
+      "corrected_text": "I asked the team to evaluate three pricing scenarios by Thursday.",
+      "word_count_original": 11,
+      "word_count_corrected": 10,
+      "hedges_removed": ["just"],
+      "fillers_removed": []
+    },
+    {
+      "correction_id": "cor_004",
+      "linked_observation_id": "def_005",
+      "original_text": "I think one could argue that the enterprise segment is like not really um worth the investment right now. Some might say we should just wait.",
+      "corrected_text": "The enterprise segment isn't worth the investment right now. We should redirect those resources to the mid-market.",
+      "word_count_original": 27,
+      "word_count_corrected": 16,
+      "hedges_removed": ["I think", "one could argue", "like", "not really", "some might say", "just"],
+      "fillers_removed": ["um"]
+    }
+  ],
+  "positive_findings": [
+    {
+      "observation_id": "pos_001",
+      "timestamp_start": 0.1,
+      "timestamp_end": 18.9,
+      "domain": "gravitas",
+      "signal_type": "declarative_ownership_cluster",
+      "pattern": "Opening 19 seconds contain five consecutive declarative sentences with zero fillers and zero hedges. Ownership language throughout: 'I decided,' 'The data shows,' 'My recommendation is,' 'We're going to,' 'I'm confident.' Research associates this pattern — sustained declarative ownership with specific commitments — with high perceived credibility and decisiveness (Hewlett, 2023).",
+      "replication_note": "Open every presentation with your strongest declarative claims and a specific commitment. The first 30 seconds set the audience's credibility assessment.",
+      "media_type": "audio",
+      "polarity": "positive"
+    },
+    {
+      "observation_id": "pos_002",
+      "timestamp_start": 120.1,
+      "timestamp_end": 135.5,
+      "domain": "gravitas",
+      "signal_type": "strong_qa_response",
+      "pattern": "At the Q&A transition (2:00), the speaker responds within 2 seconds with 'The honest answer is' — a direct, declarative frame. The response contains zero fillers, zero hedges, and includes two ownership claims ('I decided to pull two people') with a specific action and timeline ('job postings live by Friday'). Research associates rapid declarative Q&A responses with perceived competence under pressure (Hewlett, 2023).",
+      "replication_note": "When asked a difficult question, respond within 2 seconds with 'The honest answer is...' or 'The short answer is...' then follow with a specific action you own.",
+      "media_type": "audio",
+      "polarity": "positive"
+    },
+    {
+      "observation_id": "pos_003",
+      "timestamp_start": 264.1,
+      "timestamp_end": 280.3,
+      "domain": "gravitas",
+      "signal_type": "declarative_ownership_cluster",
+      "pattern": "Closing segment (4:24–4:40) mirrors the strong opening: 'Here's what I'd recommend,' 'We need to move fast,' 'The answer is,' 'I decided we'll kill it if...' Five declarative sentences, zero fillers, zero hedges, with a concrete kill criterion (20% adoption in 4 weeks). Research associates closing with specific accountability commitments with high perceived decisiveness.",
+      "replication_note": "Structure your closing to mirror your opening strength. End with a specific commitment and a measurable success criterion — it signals accountability.",
+      "media_type": "audio",
+      "polarity": "positive"
+    },
+    {
+      "observation_id": "pos_004",
+      "timestamp_start": 265.5,
+      "timestamp_end": 268.2,
+      "domain": "communication",
+      "signal_type": "strategic_pause_claim",
+      "pattern": "At 4:25, a 1.6-second strategic pause after 'recommend' before launching into 'We need to move fast.' The pause falls at a sentence boundary and precedes the strongest claim in the closing. Research associates strategic pausing before key claims with perceived deliberation and authority (NCVS, 2022).",
+      "replication_note": "Before your most important claim, pause for 1.5–2 seconds. The silence creates anticipation and signals that what follows is deliberate, not reactive.",
+      "media_type": "audio",
+      "polarity": "positive"
+    }
+  ],
+  "visual_patterns": {
+    "eye_contact_ratio": 0.72,
+    "dominance_posture_ratio": 0.58,
+    "composure_stillness_ratio": 0.65,
+    "trust_signal_clusters_detected": 3
+  },
+  "assembled_corrections_text": "We need to rethink the pricing strategy. [PAUSE_1500] Raising prices now is too aggressive. [PAUSE_1500] I asked the team to evaluate three pricing scenarios by Thursday. [PAUSE_2500] The enterprise segment isn't worth the investment right now. We should redirect those resources to the mid-market.",
+  "sources_consulted": ["Hewlett 2023", "Burgoon et al. 2021", "NCVS 2022", "Patterson et al. 2023"],
+  "top_3_recommendations": [
+    {
+      "rank": 1,
+      "pattern_to_change": "Stacking hedge phrases — 'I think maybe sort of' (6 qualifiers in one sentence at 0:42)",
+      "what_to_do_instead": "Direct declarative claims — 'We need to' instead of 'I think what we need to do is maybe'",
+      "how_to_practice": "Record a 2-minute practice talk. Count hedges on playback. Re-record until under 1 per minute.",
+      "research_basis": "Hewlett (2023) documents hedge frequency as the strongest verbal predictor of perceived leadership readiness"
+    },
+    {
+      "rank": 2,
+      "pattern_to_change": "Distancing language — 'one could argue' and 'some might say' when you have a clear position (3:24)",
+      "what_to_do_instead": "First-person ownership — 'I believe' or 'My recommendation is' when stating your view",
+      "how_to_practice": "Before your next meeting, write your top 3 points as 'I' statements. Read them aloud twice before the meeting.",
+      "research_basis": "Research associates ownership language with perceived accountability — distancing language signals unwillingness to stand behind analysis"
+    },
+    {
+      "rank": 3,
+      "pattern_to_change": "Filler clusters during topic transitions — filler rate spikes to 4.2/min during pricing discussion vs. 0/min in opening",
+      "what_to_do_instead": "2-second silent pauses at transition points — silence is associated with perceived deliberation, fillers with reduced preparedness",
+      "how_to_practice": "Practice the 'pause and plant' technique: at each topic shift, stop speaking, take a breath, then start the new topic with a declarative sentence.",
+      "research_basis": "NCVS (2022) documents that strategic pauses at sentence boundaries are associated with perceived deliberation (NCVS, 2022)"
+    }
+  ],
+  "key_metrics": {
+    "filler_rate_interpretation": "2.7 fillers per minute. Research target is under 1/min. Most concentrated in the pricing discussion section.",
+    "hedge_rate_interpretation": "2.9 hedge phrases per minute. Research associates rates above 2/min with noticeably reduced perceived conviction.",
+    "pace_interpretation": "Baseline pace of 148 WPM is within the optimal 140–160 range per NCVS benchmarks."
+  }
+}

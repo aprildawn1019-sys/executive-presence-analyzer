@@ -1,0 +1,18 @@
+Analyze this transcript for communication patterns associated with professional credibility.
+Focus on: declarative ownership clusters, conviction language, filler-free transitions,
+strategic pause + claim combinations, strong Q&A responses, strong recoveries.
+
+For each pattern worth replicating:
+{
+  "observation_id": "pos_XXX",
+  "timestamp_start": float,
+  "timestamp_end": float,
+  "domain": "gravitas|communication",
+  "signal_type": "declarative_cluster|conviction_spike|filler_free_transition|strategic_pause_claim|strong_qa|strong_recovery",
+  "pattern": "2-3 prescriptive sentences describing the observable behavior and its research association.",
+  "replication_note": "One sentence: how to reproduce this pattern."
+}
+
+CRITICAL: prescriptive, not congratulatory. Describe what the speaker did and what to replicate.
+
+Return ONLY valid JSON array. No preamble.

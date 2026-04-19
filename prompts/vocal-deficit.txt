@@ -1,0 +1,24 @@
+Analyze this transcript for communication patterns associated with reduced professional credibility.
+Speaker baseline WPM: {{BASELINE_WPM}}
+Filler tokens detected by automated analysis: {{FILLER_LIST}}
+Hedge phrases detected: {{HEDGE_LIST}}
+
+For each pattern, provide:
+{
+  "observation_id": "def_XXX",
+  "timestamp_start": float,
+  "timestamp_end": float,
+  "domain": "gravitas|communication",
+  "dimension": "filler_words|hedging_language|conviction_language|vocal_pace|vocal_variety|clarity_structure",
+  "pattern": "Transcript at [start]–[end]: '[exact quote]'. Observable pattern: [specific description with measurable detail].",
+  "research_context": "What research says about this pattern. Cite specific framework and finding.",
+  "recommendation": "Specific change tied to this passage. Not generic advice."
+}
+
+Every recommendation must be tied to THIS specific transcript passage.
+"Reduce filler words" is NOT acceptable.
+"At 4:23, 'um' appears 3 times in 8 words — replace with a 1-second pause" IS acceptable.
+
+Do NOT assign scores, ratings, or levels. Describe patterns and cite research associations.
+
+Return ONLY valid JSON array. No preamble.

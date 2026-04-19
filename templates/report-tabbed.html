@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Pattern Analysis — {{SESSION_ID}}</title>
+<style>
+  :root {
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --positive: #0d9488;
+    --positive-bg: #f0fdfa;
+    --neutral: #6b7280;
+    --border: #e5e7eb;
+    --bg: #ffffff;
+    --text: #111827;
+    --text-secondary: #4b5563;
+    --section11-bg: #fef3c7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: #f9fafb;
+    line-height: 1.6;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.35rem; font-weight: 600; margin: 1.5rem 0 1rem; }
+  h3 { font-size: 1.1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+
+  /* Header */
+  .header { background: var(--bg); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.75rem; color: var(--text-secondary); font-size: 0.85rem; margin: 1rem 0; }
+  .meta span { background: #f3f4f6; padding: 0.2rem 0.6rem; border-radius: 6px; }
+  .summary-text { font-size: 1.05rem; line-height: 1.7; color: var(--text); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+
+  /* Tabs */
+  .tab-bar { display: flex; gap: 0; background: var(--bg); border-radius: 12px 12px 0 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+  .tab-btn { flex: 1; padding: 1rem 1.25rem; text-align: center; cursor: pointer; border: none; background: var(--bg); font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); border-bottom: 3px solid transparent; transition: all 0.15s; }
+  .tab-btn:hover { background: #f9fafb; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab-btn.tab-positive.active { color: var(--positive); border-bottom-color: var(--positive); }
+  .tab-panel { display: none; background: var(--bg); border-radius: 0 0 12px 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+  .tab-panel.active { display: block; }
+
+  /* Metric grid */
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .metric-card { padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 8px; }
+  .metric-value { font-size: 1.35rem; font-weight: 700; }
+  .metric-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .metric-note { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem; }
+  .metric-delta { font-size: 0.78rem; font-weight: 600; margin-top: 0.2rem; }
+
+  /* Pattern cards */
+  .pattern-card { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .pattern-card.priority { border-left: 4px solid var(--accent); margin-bottom: 1.5rem; }
+  .pattern-header { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; align-items: center; }
+  .pattern-header .timestamp { background: #f3f4f6; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-family: monospace; }
+  .pattern-header .dimension-tag { background: var(--accent-bg); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .pattern-header .rank-tag { background: var(--accent); color: white; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+  .pattern-text { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .research-text { font-size: 0.85rem; color: var(--text-secondary); font-style: italic; margin-bottom: 0.5rem; }
+  .recommendation { background: #f0f9ff; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; margin-top: 0.5rem; }
+  .double-bind-note { margin-top: 0.75rem; }
+  .double-bind-note summary { cursor: pointer; font-size: 0.8rem; color: var(--text-secondary); font-style: italic; }
+  .double-bind-note p { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.5; }
+
+  /* Media */
+  video, audio { width: 100%; max-width: 560px; margin: 0.5rem 0; border-radius: 6px; }
+  .pattern-card img { max-width: 380px; width: 100%; border-radius: 6px; margin: 0.5rem 0; }
+  .media-unavailable { background: #f3f4f6; padding: 0.75rem; border-radius: 6px; font-size: 0.8rem; color: var(--text-secondary); font-style: italic; }
+
+  /* Corrections */
+  .correction-card { border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem; margin-bottom: 1.25rem; }
+  .correction-original blockquote { background: #fef2f2; padding: 0.75rem; border-radius: 6px; border-left: 3px solid #ef4444; margin: 0.5rem 0; font-size: 0.9rem; }
+  .correction-revised blockquote { background: #f0fdf4; padding: 0.75rem; border-radius: 6px; border-left: 3px solid #22c55e; margin: 0.5rem 0; font-size: 0.9rem; }
+  .correction-meta { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; }
+  .label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+
+  /* Audio */
+  .audio-section { margin: 1rem 0; }
+  .audio-section audio { margin: 0.5rem 0; }
+  .limitation-note { font-size: 0.8rem; color: var(--text-secondary); font-style: italic; margin-top: 0.5rem; }
+
+  /* Benchmark note */
+  .benchmark-note { background: #f9fafb; border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0 0.5rem; font-size: 0.82rem; line-height: 1.6; color: var(--text-secondary); }
+  .benchmark-note strong { color: var(--text); font-weight: 600; }
+
+  /* Replication cards */
+  .replicate-card { border: 1px solid #99f6e4; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; background: var(--bg); border-left: 4px solid var(--positive); }
+  .replicate-header .timestamp { background: #f3f4f6; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-family: monospace; }
+  .replicate-header .signal-tag { background: var(--positive-bg); color: var(--positive); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .replicate-header { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; align-items: center; }
+  .replicate-text { font-size: 0.9rem; margin: 0.5rem 0; }
+  .replication-note { background: #ecfdf5; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; }
+  .honest-note { background: #fff7ed; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; color: #92400e; }
+
+  /* Selection map */
+  .section { background: var(--bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .selection-map svg { width: 100%; height: 80px; }
+
+  /* Section 11 */
+  .signal-reception-section { background: var(--section11-bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .signal-reception-section details { margin: 0.75rem 0; }
+  .signal-reception-section summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+  .signal-reception-section p { font-size: 0.9rem; margin: 0.5rem 0; }
+  .citation { font-size: 0.8rem; color: var(--text-secondary); font-style: italic; }
+  .context-note { font-size: 0.85rem; margin-top: 1rem; }
+
+  /* Footer */
+  .attribution { background: var(--bg); border-radius: 12px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .attribution ul { list-style: none; padding: 0; }
+  .attribution li { font-size: 0.8rem; color: var(--text-secondary); padding: 0.25rem 0; border-bottom: 1px solid #f3f4f6; }
+  .disclaimer { font-size: 0.8rem; font-style: italic; color: var(--text-secondary); margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+
+  @media (max-width: 768px) {
+    body { padding: 1rem 0.5rem; }
+    .metric-grid { grid-template-columns: 1fr; }
+    .meta { flex-direction: column; }
+    .tab-btn { font-size: 0.8rem; padding: 0.75rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Communication Pattern Analysis</h1>
+  <div class="meta">{{HEADER_META}}</div>
+  <p class="summary-text">{{PATTERN_SUMMARY}}</p>
+  {{BASELINE_DELTA}}
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(this,'tab-inventory')">Pattern Inventory</button>
+  <button class="tab-btn" onclick="switchTab(this,'tab-priority')">Priority Patterns</button>
+  <button class="tab-btn tab-positive" onclick="switchTab(this,'tab-replicate')">Replication Moments</button>
+</div>
+
+<!-- Tab 1: Pattern Inventory -->
+<div id="tab-inventory" class="tab-panel active">
+  <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem">All communication patterns detected, with raw metrics and research context.</p>
+  {{METRICS_GRID}}
+  <div class="benchmark-note">
+    <strong>About these benchmarks:</strong> The target ranges shown here come from two sources. A small number — speaking pace (WPM) — are drawn directly from published research (NCVS, 2022). The majority are informed interpretations of qualitative leadership communication frameworks, translated into measurable ranges by this tool. They represent current best practice in communication coaching, not empirically validated cutoffs. As we build our exemplar library — analyzing recognized strong communicators — these proxy benchmarks will be replaced with ranges derived from real human performance data. Until then, treat target ranges as directional guidance, not hard thresholds.
+  </div>
+  {{INVENTORY_CARDS}}
+</div>
+
+<!-- Tab 2: Priority Patterns -->
+<div id="tab-priority" class="tab-panel">
+  <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem">The patterns most worth addressing first, ranked by frequency and research-documented association with professional credibility.</p>
+  {{PRIORITY_PATTERNS}}
+  {{CORRECTIONS}}
+  {{CLEANED_AUDIO}}
+  {{TTS_SECTION}}
+</div>
+
+<!-- Tab 3: Replication Moments -->
+<div id="tab-replicate" class="tab-panel">
+  <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem">Moments where strong communication patterns are demonstrated. Study these — they show what to consciously reproduce.</p>
+  {{REPLICATION_MOMENTS}}
+</div>
+
+<!-- Selection Map (long videos only) -->
+{{SELECTION_MAP}}
+
+<!-- Signal Strength vs. Audience Reception -->
+<div class="signal-reception-section" id="signal-reception">
+  <h2>Signal Strength vs. Audience Reception</h2>
+  <p>This tool identifies communication patterns documented in research as associated with professional credibility (Hewlett, 2023; Burgoon et al., 2021). It does not — and cannot — predict how those patterns will be received by any specific audience.</p>
+  <details open>
+    <summary>The Double Bind</summary>
+    <p>Assertiveness, declarative language, and vocal authority — the same patterns this tool recommends developing — may be received differently depending on audience assumptions about the speaker. Women who exhibit strong authority patterns are sometimes penalized for "violating" audience expectations, while identical patterns from men are rewarded.</p>
+    <p class="citation">Sources: Hewlett (2023); Trzebiatowski, McCluney & Hernandez (2022, Organization Science); Eagly & Karau (2002)</p>
+  </details>
+  <details open>
+    <summary>Framework Bias</summary>
+    <p>The frameworks this tool uses were developed primarily from research on corporate leadership environments that are not demographically representative. They reflect what those environments currently recognize and reward — which research documents as partially aligned with white male norms.</p>
+    <p class="citation">Source: Flink, Smith & Coley (2024, Truist Leadership Institute)</p>
+  </details>
+  <details open>
+    <summary>What This Means for Your Development</summary>
+    <p>Developing strong communication patterns gives you maximum control over what you project. What you cannot control is how a specific audience receives those patterns. This tool closes the gap between your intent and your signal — one half of the equation. Navigating audience reception is the other half, and it requires context-specific judgment.</p>
+  </details>
+  {{CONTEXT_NOTE}}
+</div>
+
+<!-- Attribution -->
+<footer class="attribution">
+  <h3>Research Frameworks</h3>
+  <ul>
+    <li>Hewlett, S.A. (2023). Executive Presence 2.0. HarperCollins. [Communication pattern research]</li>
+    <li>Burgoon, J.K. et al. (2021). Nonverbal behaviors "speak" relational messages. Frontiers in Psychology, 12, 624177. [Body language framework]</li>
+    <li>National Center for Voice and Speech (NCVS). (2022). [Vocal delivery benchmarks]</li>
+    <li>Patterson, M.L. et al. (2023). Four misconceptions about nonverbal communication. Perspectives in Psychological Science. [Scope limitations]</li>
+    <li>Flink, C., Smith, C., & Coley, S. (2024). Executive Presence: Disrupting What We Think We Know. Truist Leadership Institute. [Critical perspective]</li>
+    <li>Trzebiatowski, T., McCluney, C., & Hernandez, M. (2022). Managing the Double Bind. Organization Science. [Reception research]</li>
+    <li>Mehrabian, A. (1971). Silent Messages. [Emotional congruence reference only]</li>
+  </ul>
+  <p class="disclaimer">This tool identifies communication patterns against documented research frameworks. It does not evaluate competence, character, or identity.</p>
+</footer>
+
+<script>
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+</body>
+</html>

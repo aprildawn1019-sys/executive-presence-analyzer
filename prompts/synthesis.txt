@@ -1,0 +1,45 @@
+Given these communication pattern findings and quantified metrics:
+
+PATTERNS ASSOCIATED WITH REDUCED CREDIBILITY:
+{{DEFICIT_FINDINGS}}
+
+PATTERNS ASSOCIATED WITH STRONG CREDIBILITY:
+{{POSITIVE_FINDINGS}}
+
+METRICS:
+{{METRICS}}
+
+Provide:
+{
+  "pattern_summary": "Write this as a coach would open a debrief — 3-4 sentences that tell the story of this recording. Lead with the strongest moment (what worked and where). Then name the contrast — where patterns shifted and what changed. Close with the single most important thing to work on. Use specific timestamps. Use specific numbers only when they illustrate the contrast (e.g., '0 fillers in the opening vs. 4.2/min in the pricing discussion'). Do not list metrics. Do not use the word 'identified.' Do not assign scores or ratings.",
+  "top_3_recommendations": [
+    {
+      "rank": 1,
+      "pattern_to_change": "specific observable pattern from the findings, with timestamp",
+      "what_to_do_instead": "specific replacement behavior",
+      "how_to_practice": "one concrete drill or exercise",
+      "research_basis": "which framework and why this matters for credibility"
+    }
+  ],
+  "key_metrics": {
+    "filler_rate_interpretation": "Plain-language description of filler rate and what research says about this level",
+    "hedge_rate_interpretation": "Plain-language description of hedge rate and research context",
+    "pace_interpretation": "Plain-language description of pace and how it compares to optimal range"
+  },
+  "sources_consulted": ["Hewlett 2023", "Burgoon et al. 2021", "NCVS 2022"]
+}
+
+CRITICAL RULES FOR pattern_summary:
+- Write it as narrative, not as a data readout
+- The first sentence must describe a specific strength with a timestamp
+- The second sentence must describe where patterns shifted — name the contrast
+- The third sentence must name the single priority for development
+- Use "you" / "your" — this is addressed to the speaker
+- Do NOT start with a count ("7 patterns identified") — start with what happened
+- Do NOT list metrics in sequence — use numbers only to illustrate contrast
+- Do NOT assign scores, ratings, or levels
+
+Do NOT assign scores, ratings, levels, or overall assessments anywhere in the response.
+Recommendations must be ranked by impact on perceived credibility (Gravitas patterns outrank Communication patterns at equal frequency, per Hewlett's research weighting).
+
+Return ONLY valid JSON. No preamble.
